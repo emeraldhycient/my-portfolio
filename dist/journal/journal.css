@@ -49,6 +49,21 @@
 .article-body blockquote { margin-left: 0; border-left: 2px solid var(--color-accent); padding-left: 1rem; }
 .article-body a { text-decoration: underline; text-underline-offset: .16em; }
 .article-body code { font: .88em var(--font-mono); background: var(--color-wash); border-radius: 3px; padding: .06rem .21rem; }
+.article-body ul, .article-body ol { padding-left: 1.2rem; }
+.article-body li + li { margin-top: .35rem; }
+.article-body strong { color: var(--color-ink); font-weight: 600; }
+.article-body > .article-figure, .article-body > .article-table { margin-block: 1.6rem; }
+.article-figure { margin-inline: 0; }
+.article-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--color-quiet-rule); border-radius: 6px; background: var(--color-paper-raised); }
+.article-figure a:has(img) { display: block; border-radius: 6px; }
+.article-figure figcaption { margin-top: .55rem; color: var(--color-muted); font-size: .84rem; line-height: 1.5; }
+.video-frame { aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--color-wash); }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.article-table { overflow-x: auto; border-radius: 4px; }
+.article-table table { width: 100%; border-collapse: collapse; font-size: .9rem; overflow-wrap: normal; }
+.article-table th, .article-table td { padding: .5rem .6rem; text-align: left; border-bottom: 1px dashed var(--color-quiet-rule); white-space: nowrap; }
+.article-table th { color: var(--color-muted); font: 480 .7rem/1.4 var(--font-mono); letter-spacing: .03em; border-bottom: 1px solid var(--color-frame); }
+.article-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .article-body + .stream-back { margin-top: 1.5rem; }
 @media (max-width: 600px) {
   .journal-intro { padding-top: 1rem; }

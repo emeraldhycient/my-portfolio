@@ -3,6 +3,7 @@ import {escapeHTML as esc, icon, mark} from "../dist/art.js";
 import {profile} from "../dist/portfolio.js";
 import {setupTheme} from "../dist/theme.js";
 import {getJournalEntry, listJournal} from "./journal-data.js";
+import {mediaComponents} from "./journal-media.js";
 
 const $ = selector => document.querySelector(selector);
 const kinds = {all:"All entries",work:"Work",experience:"Experience",note:"Notes"};
@@ -66,7 +67,7 @@ function showArticle(entry) {
   article.innerHTML = `${back}<div class="article-meta"><span class="event-kind kind-${esc(entry.kind)}">${esc(kindName(entry.kind))}</span>
     <time datetime="${esc(entry.publishedAt)}">${esc(date)} · ${esc(clock(entry.publishedAt))} UTC</time>${entry.example?"<span>Sample entry</span>":""}</div>
     <h1>${esc(entry.title)}</h1><p class="article-summary">${esc(entry.summary||"")}</p>
-    <div class="article-body">${toHTML(Array.isArray(entry.body) ? entry.body : [])}</div>${back}`;
+    <div class="article-body">${toHTML(Array.isArray(entry.body) ? entry.body : [], {components: mediaComponents})}</div>${back}`;
   document.title = entry.title + " — " + profile.name;
 }
 function showError(container) {
