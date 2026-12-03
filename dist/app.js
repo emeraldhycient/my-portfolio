@@ -119,11 +119,20 @@ const content = $("#panel-content");
 const copyButton = (label, what) => `<button type="button" class="copy-button" data-copy="${what}">${icon("copy")}<span>${label}</span></button>`;
 const copyStatus = '<p class="copy-status" role="status"></p>';
 
-// Diagrams are site assets keyed by migration slug, so the CMS needs no image field.
+// Diagrams and screenshots are site assets keyed by migration slug, so the CMS needs no image field.
+// caption names the kind of figure; it defaults to "Diagram".
 const figures = {
   "multimodal-pipeline": {
     src: "./images/multimodal-pipeline.png", width: 2400, height: 1350,
     alt: "Pipeline diagram. A face image, a voice sample and customer data are preprocessed into image, audio and tabular features. The execution layer runs a face match, then a product recommendation, then a voice check; a failed check stops the flow, and the recommendation is shown only after both checks pass.",
+  },
+  "faceunlock": {
+    src: "./images/faceunlock.webp", width: 1084, height: 712, caption: "Model dashboard",
+    alt: "The FaceUnlock model performance panel: on held-out people, accuracy 80.8%, precision 79.8%, recall 82.5%, F1 81.1%, AUC 0.887, 20.9% of strangers let in and 17.5% of real users locked out at the balanced threshold, with a ROC curve and a table of what each training technique added.",
+  },
+  "faceunlock-mlops": {
+    src: "./images/faceunlock-mlops.webp", width: 2400, height: 1350,
+    alt: "FaceUnlock architecture. A Colab notebook trains the model from LFW and Kaggle faces. The browser reaches app containers through an nginx load balancer; the containers share a SQLite database. Uploaded faces feed a retraining job, an old-versus-new and forgetting check, and a manual promote step that puts a new model live. Monitoring covers uptime, live evaluation and Locust load tests; it runs on Docker with 1 to 3 containers, or on Modal.",
   },
 };
 const isExternal = (url) => /^https?:\/\//i.test(url);
@@ -134,7 +143,7 @@ function projectFigure(item) {
   const figure = Object.hasOwn(figures, item.id) ? figures[item.id] : null;
   if (!figure) return "";
   return `<figure class="note-figure"><a href="${esc(figure.src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(figure.src)}" width="${figure.width}" height="${figure.height}" alt="${esc(figure.alt)}" loading="lazy" decoding="async"></a>
-    <figcaption>Diagram · Opens full size in a new tab ${icon("upRight")}</figcaption></figure>`;
+    <figcaption>${esc(figure.caption || "Diagram")} · Opens full size in a new tab ${icon("upRight")}</figcaption></figure>`;
 }
 
 function projectLinks(item) {
