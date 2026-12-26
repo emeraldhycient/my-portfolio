@@ -134,6 +134,10 @@ const figures = {
     src: "./images/faceunlock-mlops.webp", width: 2400, height: 1350,
     alt: "FaceUnlock architecture. A Colab notebook trains the model from LFW and Kaggle faces. The browser reaches app containers through an nginx load balancer; the containers share a SQLite database. Uploaded faces feed a retraining job, an old-versus-new and forgetting check, and a manual promote step that puts a new model live. Monitoring covers uptime, live evaluation and Locust load tests; it runs on Docker with 1 to 3 containers, or on Modal.",
   },
+  "citizen-intelligence": {
+    src: "./images/citizen-intelligence.webp", width: 2400, height: 1350, caption: "Three screens from the app",
+    alt: "Three phone screens from Wetin Law Talk, the Citizen Intelligence app. First, a cartoon Lagos town with yellow buses, an airport and Timi, a small green robot helper. Second, Timi answering whether a landlord can evict a tenant without notice in Lagos. Third, a rights card for noise that will not let people sleep.",
+  },
 };
 const isExternal = (url) => /^https?:\/\//i.test(url);
 // Only web addresses and site paths are rendered; anything else from the CMS is dropped.
